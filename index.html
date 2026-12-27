@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadoras Grátis MEI &amp; PJ 2027 — CLT vs PJ, Teto MEI e Preço de Venda</title>
+  <meta name="description" content="Calculadoras gratuitas em português: compare CLT vs PJ, simule o teto anual do MEI (R$ 81.000) e calcule seu preço de venda cobrindo taxas e margem." />
+  <meta name="keywords" content="calculadora clt vs pj, teto mei 81000, calculadora precificacao mei, lucro liquido mei, freelancer brasil" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card2: #0b1220;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent2: #059669;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+    header { margin-bottom: 24px; }
+    h1 { font-size: 1.85rem; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+    .tab {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600;
+    }
+    .tab.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--text); font-size: 1rem;
+    }
+    .results { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .kpi { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .kpi .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .kpi .v { font-size: 1.35rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .kpi .v.warn { color: var(--warn); }
+    .kpi .v.danger { color: var(--danger); }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 14px; }
+    .cta-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .cta {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      text-decoration: none; color: var(--text); transition: border-color .15s;
+    }
+    .cta:hover { border-color: var(--accent); }
+    .cta .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; background: #064e3b; color: #6ee7b7; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .cta h3 { margin: 0 0 6px; font-size: 1rem; }
+    .cta p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    footer { margin-top: 36px; text-align: center; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Calculadoras Grátis MEI &amp; PJ 2027</h1>
+      <p class="sub">Ferramentas rápidas, sem cadastro e sem anúncio invasivo para quem trabalha como MEI, freelancer ou PJ no Brasil.</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('clt', this)">CLT vs PJ</button>
+      <button class="tab" onclick="showTab('mei', this)">Teto Anual MEI</button>
+      <button class="tab" onclick="showTab('preco', this)">Preço de Venda</button>
+    </div>
+
+    <!-- CLT vs PJ -->
+    <section id="clt" class="panel active">
+      <div class="grid">
+        <div><label>Salário bruto CLT (R$/mês)</label><input id="cltBruto" type="number" value="5000" oninput="calcClt()" /></div>
+        <div><label>Benefícios CLT (VR/VA/Plano R$/mês)</label><input id="cltBenef" type="number" value="800" oninput="calcClt()" /></div>
+        <div><label>Faturamento PJ (R$/mês)</label><input id="pjBruto" type="number" value="8000" oninput="calcClt()" /></div>
+        <div><label>Alíquota imposto PJ + contador (%)</label><input id="pjAliq" type="number" value="6" step="0.5" oninput="calcClt()" /></div>
+      </div>
+      <div class="results">
+        <div class="kpi"><div class="k">Líquido CLT (c/ 13º + férias diluídos)</div><div class="v" id="outClt">R$ 0</div></div>
+        <div class="kpi"><div class="k">Líquido PJ estimado</div><div class="v" id="outPj">R$ 0</div></div>
+        <div class="kpi"><div class="k">Diferença mensal</div><div class="v" id="outDiff">R$ 0</div></div>
+        <div class="kpi"><div class="k">Melhor opção (estimativa)</div><div class="v" id="outWin">—</div></div>
+      </div>
+      <p class="note">Cálculo estimado (INSS + IRPF simplificados + 13º/1/3 férias/FGTS 8% diluídos mensalmente no CLT). Não substitui contador.</p>
+    </section>
+
+    <!-- Teto MEI -->
+    <section id="mei" class="panel">
+      <div class="grid">
+        <div><label>Limite anual MEI (R$)</label><input id="meiTeto" type="number" value="81000" oninput="calcMei()" /></div>
+        <div><label>Faturamento acumulado no ano (R$)</label><input id="meiAcum" type="number" value="32000" oninput="calcMei()" /></div>
+        <div><label>Meses restantes no ano</label><input id="meiMeses" type="number" value="6" min="1" max="12" oninput="calcMei()" /></div>
+      </div>
+      <div class="results">
+        <div class="kpi"><div class="k">% utilizado do teto</div><div class="v" id="outMeiPct">0%</div></div>
+        <div class="kpi"><div class="k">Saldo restante no ano</div><div class="v" id="outMeiSaldo">R$ 0</div></div>
+        <div class="kpi"><div class="k">Média máx. por mês restante</div><div class="v" id="outMeiMedia">R$ 0</div></div>
+        <div class="kpi"><div class="k">Status</div><div class="v" id="outMeiStatus">OK</div></div>
+      </div>
+    </section>
+
+    <!-- Preço de venda -->
+    <section id="preco" class="panel">
+      <div class="grid">
+        <div><label>Custo do produto/serviço (R$)</label><input id="pCusto" type="number" value="40" oninput="calcPreco()" /></div>
+        <div><label>Embalagem / extras (R$)</label><input id="pExtra" type="number" value="8" oninput="calcPreco()" /></div>
+        <div><label>Taxa cartão / plataforma (%)</label><input id="pTaxa" type="number" value="12" step="0.5" oninput="calcPreco()" /></div>
+        <div><label>Margem de lucro desejada (%)</label><input id="pMargem" type="number" value="35" step="0.5" oninput="calcPreco()" /></div>
+      </div>
+      <div class="results">
+        <div class="kpi"><div class="k">Custo total</div><div class="v" id="outPCusto">R$ 0</div></div>
+        <div class="kpi"><div class="k">Preço sugerido</div><div class="v" id="outPPreco">R$ 0</div></div>
+        <div class="kpi"><div class="k">Taxa estimada</div><div class="v" id="outPTaxa">R$ 0</div></div>
+        <div class="kpi"><div class="k">Lucro líquido / venda</div><div class="v" id="outPLucro">R$ 0</div></div>
+      </div>
+    </section>
+
+    <section class="cta-grid">
+      <a class="cta" href="https://wallandavid.itch.io/kit-financeiro-mei-brasil-2027-controle-precificao-excelsheets" target="_blank" rel="noopener">
+        <span class="badge">PLANILHA PRONTA • $3,99</span>
+        <h3>Kit Financeiro MEI Brasil 2027</h3>
+        <p>Controle mensal, DAS, teto anual com alerta automático e calculadora de preço para Excel/Google Sheets.</p>
+      </a>
+      <a class="cta" href="https://wallandavid.itch.io/freelancer-small-business-financial-kit-3-in-1-excel-sheets" target="_blank" rel="noopener">
+        <span class="badge">3-EM-1 • $4,99</span>
+        <h3>Freelancer Financial Kit</h3>
+        <p>Quote &amp; Invoice Tracker, Food/Bakery Cost Calculator e Cashflow 12 meses com 168 fórmulas.</p>
+      </a>
+      <a class="cta" href="https://apify.com/wallandavid/brazil-cnpj-pj-lookup" target="_blank" rel="noopener">
+        <span class="badge">API • $0,80 / 1.000</span>
+        <h3>Consulta CNPJ em Lote (4 fontes)</h3>
+        <p>Enriqueça até 500 CNPJs por execução via API/n8n com fallback automático e padrão LGPD.</p>
+      </a>
+    </section>
+
+    <footer>Ferramenta gratuita • Uso informativo, não substitui orientação contábil.</footer>
+  </div>
+
+  <script>
+    const fmt = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function calcClt() {
+      const bruto = +cltBruto.value || 0, benef = +cltBenef.value || 0;
+      const pj = +pjBruto.value || 0, aliq = (+pjAliq.value || 0) / 100;
+      const inss = Math.min(bruto * 0.11, 908);
+      const baseIr = Math.max(0, bruto - inss);
+      const ir = baseIr > 4664 ? baseIr * 0.275 - 896 : baseIr > 2259 ? baseIr * 0.15 - 381 : 0;
+      const cltTotal = (bruto - inss - Math.max(0, ir)) + (bruto * 0.191) + benef; // 13º+férias+FGTS diluídos aprox.
+      const pjNet = pj * (1 - aliq);
+      const diff = pjNet - cltTotal;
+      outClt.textContent = fmt(cltTotal);
+      outPj.textContent = fmt(pjNet);
+      outDiff.textContent = (diff >= 0 ? '+' : '') + fmt(diff);
+      outWin.textContent = diff >= 0 ? 'PJ' : 'CLT';
+    }
+    function calcMei() {
+      const teto = +meiTeto.value || 81000, acum = +meiAcum.value || 0, m = Math.max(1, +meiMeses.value || 1);
+      const pct = teto > 0 ? (acum / teto) * 100 : 0;
+      const saldo = teto - acum;
+      outMeiPct.textContent = pct.toFixed(1) + '%';
+      outMeiSaldo.textContent = fmt(saldo);
+      outMeiMedia.textContent = fmt(Math.max(0, saldo / m));
+      outMeiStatus.className = 'v ' + (pct > 100 ? 'danger' : pct >= 80 ? 'warn' : '');
+      outMeiStatus.textContent = pct > 100 ? 'ESTOURADO' : pct >= 80 ? 'ATENÇÃO' : 'OK';
+    }
+    function calcPreco() {
+      const custo = (+pCusto.value || 0) + (+pExtra.value || 0);
+      const taxa = (+pTaxa.value || 0) / 100, margem = (+pMargem.value || 0) / 100;
+      const div = 1 - taxa - margem;
+      const preco = div > 0 ? custo / div : 0;
+      outPCusto.textContent = fmt(custo);
+      outPPreco.textContent = fmt(preco);
+      outPTaxa.textContent = fmt(preco * taxa);
+      outPLucro.textContent = fmt(preco - custo - preco * taxa);
+    }
+    calcClt(); calcMei(); calcPreco();
+  </script>
+</body>
+</html>
